@@ -15,6 +15,7 @@
   --color-terracotta: #c86b3c;
   --color-terracotta-light: #d98a57;
   --color-terracotta-deep: #b4552f;
+  --color-terracotta-deeper: #9d4a28;
 
   --color-cream: #f7f1e6;
   --color-cream-2: #efe4d6;
@@ -131,6 +132,17 @@
     letter-spacing: 0.22em;
     text-transform: uppercase;
     color: var(--color-terracotta-light);
+  }
+
+  /* Extends the clickable area of visually-small icon buttons to ≥44px
+     without changing their rendered size (WCAG touch-target). */
+  .hit-target {
+    position: relative;
+  }
+  .hit-target::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
   }
 }
 

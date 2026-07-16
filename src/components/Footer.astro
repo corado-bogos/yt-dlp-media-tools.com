@@ -46,7 +46,7 @@ const columns = [
         </p>
         <a
           href={`mailto:${site.email}`}
-          class="mt-4 inline-flex items-center gap-2 text-sm text-tan transition-colors hover:text-cream"
+          class="mt-3 inline-flex items-center gap-2 py-1.5 text-sm text-tan transition-colors hover:text-cream"
         >
           <Icon name="link" size={15} />
           {site.email}
@@ -58,14 +58,14 @@ const columns = [
           <h2 class="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-tan">
             {col.title}
           </h2>
-          <ul class="mt-4 space-y-2.5">
+          <ul class="mt-4 space-y-1">
             {col.links.map((link) => (
               <li>
                 <a
                   href={link.href}
                   target={link.external ? '_blank' : undefined}
                   rel={link.external ? 'noopener noreferrer' : undefined}
-                  class="inline-flex items-center gap-1 text-sm text-cream/80 transition-colors hover:text-terracotta-light"
+                  class="inline-flex items-center gap-1 py-1 text-sm text-cream/80 transition-colors hover:text-terracotta-light"
                 >
                   {link.label}
                   {link.external && <Icon name="arrow-up-right" size={13} class="text-tan" />}

@@ -26,7 +26,7 @@ import { install } from '../data/site';
             data-tab="brew"
             aria-selected="true"
             aria-controls="panel-brew"
-            class="install-tab cursor-pointer rounded-lg px-4 py-2 text-sm font-semibold text-tan transition-colors duration-200"
+            class="install-tab min-h-11 cursor-pointer rounded-lg px-4 py-2 text-sm font-semibold text-tan transition-colors duration-200"
           >
             <span class="flex items-center gap-2"><Icon name="package" size={16} /> Homebrew</span>
           </button>
@@ -36,7 +36,7 @@ import { install } from '../data/site';
             data-tab="curl"
             aria-selected="false"
             aria-controls="panel-curl"
-            class="install-tab cursor-pointer rounded-lg px-4 py-2 text-sm font-semibold text-tan transition-colors duration-200"
+            class="install-tab min-h-11 cursor-pointer rounded-lg px-4 py-2 text-sm font-semibold text-tan transition-colors duration-200"
           >
             <span class="flex items-center gap-2"><Icon name="terminal" size={16} /> No Homebrew</span>
           </button>
@@ -114,7 +114,7 @@ import { install } from '../data/site';
 
 <style>
   .install-tab[aria-selected='true'] {
-    background: var(--color-terracotta);
+    background: var(--color-terracotta-deep);
     color: #fff;
   }
   .install-tab[aria-selected='false']:hover {
