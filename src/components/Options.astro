@@ -1,0 +1,26 @@
+---
+import { options } from '../data/site';
+---
+
+<section id="options" class="scroll-mt-24 pb-4">
+  <div class="container-page">
+    <div class="rounded-2xl border border-line bg-surface/30 p-6 sm:p-8">
+      <h3 class="font-serif text-xl font-semibold text-cream">Options</h3>
+      <p class="mt-2 text-sm text-tan">Environment variables you can set when running the tool or installer.</p>
+
+      <dl class="mt-6 divide-y divide-line">
+        {options.map((opt) => (
+          <div class="grid gap-1 py-4 sm:grid-cols-[auto_1fr] sm:items-baseline sm:gap-6">
+            <dt class="flex items-center gap-3">
+              <code class="rounded-md border border-line bg-ink-deep/60 px-2 py-1 font-mono text-sm font-medium text-terracotta-light">
+                {opt.name}
+              </code>
+              <span class="font-mono text-xs text-tan">default {opt.default}</span>
+            </dt>
+            <dd class="text-sm leading-relaxed text-cream/80">{opt.desc}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>

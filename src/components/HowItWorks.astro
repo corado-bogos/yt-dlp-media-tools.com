@@ -1,0 +1,64 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { steps } from '../data/site';
+---
+
+<section id="how" class="scroll-mt-24 border-t border-line bg-surface/20 py-20 sm:py-28">
+  <div class="container-page">
+    <SectionHeading
+      eyebrow="How it works"
+      title="Four guided steps, back and exit at every one"
+      sub="Save location, URL, download mode, then optional browser cookies. That's the whole flow."
+    />
+
+    <div class="mt-14 space-y-16 lg:space-y-24">
+      {steps.map((step, i) => (
+        <div class="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
+          <div class={i % 2 === 1 ? 'lg:order-2' : ''}>
+            <figure class="overflow-hidden rounded-xl border border-line-strong bg-white shadow-xl shadow-black/40">
+              <div class="flex items-center gap-1.5 border-b border-black/10 bg-[#f3f0eb] px-4 py-2.5">
+                <span class="size-2.5 rounded-full bg-[#ec6a5e]"></span>
+                <span class="size-2.5 rounded-full bg-[#f4bf4f]"></span>
+                <span class="size-2.5 rounded-full bg-[#61c554]"></span>
+                <span class="ml-2 font-mono text-[0.68rem] text-black/45">Terminal — ytmt</span>
+              </div>
+              <img
+                src={step.image}
+                alt={step.alt}
+                width={step.w}
+                height={step.h}
+                loading="lazy"
+                decoding="async"
+                class="w-full"
+              />
+            </figure>
+          </div>
+
+          <div class={i % 2 === 1 ? 'lg:order-1' : ''}>
+            <div class="flex items-center gap-3">
+              <span
+                class="grid size-11 shrink-0 place-items-center rounded-xl border border-terracotta/40 bg-terracotta/10 font-mono text-sm font-semibold text-terracotta-light"
+              >
+                {step.n}
+              </span>
+              <h3 class="font-serif text-2xl font-semibold text-cream">{step.title}</h3>
+            </div>
+            <p class="mt-4 max-w-md leading-relaxed text-tan">{step.body}</p>
+
+            {'menu' in step && step.menu && (
+              <ul class="mt-5 max-w-md space-y-2 rounded-xl border border-line bg-ink-deep/50 p-4 font-mono text-[0.8rem]">
+                {step.menu.map(([n, label, desc]) => (
+                  <li class="flex items-baseline gap-2.5">
+                    <span class="text-terracotta-light">{n})</span>
+                    <span class="min-w-[3.5rem] font-semibold text-cream">{label}</span>
+                    {desc && <span class="text-tan">{desc}</span>}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

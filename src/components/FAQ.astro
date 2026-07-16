@@ -1,0 +1,39 @@
+---
+import Icon from './Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+import { faq } from '../data/site';
+---
+
+<section id="faq" class="scroll-mt-24 py-20 sm:py-28">
+  <div class="container-page">
+    <SectionHeading
+      eyebrow="FAQ"
+      title="Questions, answered"
+      sub="Straight from the project docs. Anything else lives in Troubleshooting."
+    />
+
+    <div class="mx-auto mt-12 max-w-3xl divide-y divide-line rounded-2xl border border-line bg-surface/30">
+      {faq.map((item) => (
+        <details class="faq-item group px-5 sm:px-6">
+          <summary
+            class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-left font-medium text-cream marker:hidden"
+          >
+            <span class="text-base sm:text-lg">{item.q}</span>
+            <span
+              class="grid size-7 shrink-0 place-items-center rounded-full border border-line text-tan transition-transform duration-200 group-open:rotate-180 group-open:text-terracotta-light"
+            >
+              <Icon name="chevron-down" size={16} />
+            </span>
+          </summary>
+          <p class="max-w-2xl pb-5 text-sm leading-relaxed text-tan">{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+</style>

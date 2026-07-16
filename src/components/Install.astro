@@ -1,0 +1,136 @@
+---
+import Icon from './Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+import CommandBlock from './CommandBlock.astro';
+import { install } from '../data/site';
+---
+
+<section id="install" class="scroll-mt-24 py-20 sm:py-28">
+  <div class="container-page">
+    <SectionHeading
+      eyebrow="Install"
+      title="Up and running in one command"
+      sub="Homebrew is the recommended path and pulls in yt-dlp and ffmpeg automatically. No Homebrew? Use the bootstrap installer."
+    />
+
+    <div class="mt-12 grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:gap-10">
+      <div>
+        <div
+          role="tablist"
+          aria-label="Install method"
+          class="inline-flex gap-1 rounded-xl border border-line bg-surface/40 p-1"
+        >
+          <button
+            role="tab"
+            id="tab-brew"
+            data-tab="brew"
+            aria-selected="true"
+            aria-controls="panel-brew"
+            class="install-tab cursor-pointer rounded-lg px-4 py-2 text-sm font-semibold text-tan transition-colors duration-200"
+          >
+            <span class="flex items-center gap-2"><Icon name="package" size={16} /> Homebrew</span>
+          </button>
+          <button
+            role="tab"
+            id="tab-curl"
+            data-tab="curl"
+            aria-selected="false"
+            aria-controls="panel-curl"
+            class="install-tab cursor-pointer rounded-lg px-4 py-2 text-sm font-semibold text-tan transition-colors duration-200"
+          >
+            <span class="flex items-center gap-2"><Icon name="terminal" size={16} /> No Homebrew</span>
+          </button>
+        </div>
+
+        <div id="panel-brew" role="tabpanel" aria-labelledby="tab-brew" data-panel="brew" class="install-panel mt-5">
+          <p class="mb-3 text-sm text-tan">
+            <span class="font-semibold text-cream">Recommended.</span> Installs yt-dlp and ffmpeg automatically.
+          </p>
+          <CommandBlock command={install.brew} label="the Homebrew install command" />
+          <p class="mb-3 mt-5 text-sm text-tan">
+            The first time, Homebrew asks you to trust the tap — accept the prompt, or run it once:
+          </p>
+          <CommandBlock command={install.trust} />
+        </div>
+
+        <div
+          id="panel-curl"
+          role="tabpanel"
+          aria-labelledby="tab-curl"
+          data-panel="curl"
+          class="install-panel mt-5 hidden"
+        >
+          <p class="mb-3 text-sm text-tan">
+            Bootstraps everything (Apple Command Line Tools, Homebrew, then ytmt), asking before each step.
+          </p>
+          <CommandBlock command={install.curl} label="the bootstrap install command" />
+          <p class="mt-4 flex items-start gap-2 rounded-lg border border-terracotta/25 bg-terracotta/5 p-3 text-sm text-cream/85">
+            <Icon name="alert" size={16} class="mt-0.5 shrink-0 text-terracotta-light" />
+            Piping <code class="font-mono text-terracotta-light">curl | bash</code> runs a remote script on your machine. Read
+            <code class="font-mono">install.sh</code> first if you prefer.
+          </p>
+        </div>
+
+        <div class="mt-8">
+          <p class="mb-3 text-sm text-tan">Then start from any terminal window:</p>
+          <CommandBlock command={install.run} label="the run command" class="max-w-xs" />
+        </div>
+      </div>
+
+      <aside class="space-y-4">
+        <div class="rounded-2xl border border-line bg-surface/40 p-5">
+          <h3 class="flex items-center gap-2 font-serif text-lg font-semibold text-cream">
+            <Icon name="apple" size={18} class="text-terracotta-light" /> Requirements
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-tan">
+            macOS — Apple Silicon or Intel. <span class="text-cream/90">yt-dlp</span> and
+            <span class="text-cream/90">ffmpeg</span> are installed automatically; no manual setup needed.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-line bg-surface/40 p-5">
+          <h3 class="flex items-center gap-2 font-serif text-lg font-semibold text-cream">
+            <Icon name="refresh" size={18} class="text-terracotta-light" /> Update
+          </h3>
+          <div class="mt-3">
+            <CommandBlock command={install.update} label="the update command" />
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-line bg-surface/40 p-5">
+          <h3 class="flex items-center gap-2 font-serif text-lg font-semibold text-cream">
+            <Icon name="x" size={18} class="text-terracotta-light" /> Uninstall
+          </h3>
+          <div class="mt-3 space-y-2">
+            {install.uninstall.map((cmd) => (
+              <CommandBlock command={cmd} label="an uninstall command" />
+            ))}
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .install-tab[aria-selected='true'] {
+    background: var(--color-terracotta);
+    color: #fff;
+  }
+  .install-tab[aria-selected='false']:hover {
+    color: var(--color-cream);
+  }
+</style>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('.install-tab');
+  const panels = document.querySelectorAll<HTMLElement>('.install-panel');
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const name = tab.getAttribute('data-tab');
+      tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+      panels.forEach((p) => p.classList.toggle('hidden', p.getAttribute('data-panel') !== name));
+    });
+  });
+</script>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="ytmt logo">
+  <defs>
+    <linearGradient id="ytmt-g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D98A57"/>
+      <stop offset="1" stop-color="#B4552F"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="496" height="496" rx="120" fill="url(#ytmt-g)"/>
+  <path d="M176 196 H336 L256 344 Z" fill="#F7F1E6" stroke="#F7F1E6" stroke-width="26" stroke-linejoin="round"/>
+</svg>

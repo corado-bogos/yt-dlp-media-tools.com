@@ -1,0 +1,72 @@
+---
+import Icon from './Icon.astro';
+
+export interface Props {
+  command: string;
+  prompt?: boolean;
+  label?: string;
+  class?: string;
+}
+const { command, prompt = true, label, class: cls = '' } = Astro.props;
+---
+
+<div
+  class:list={[
+    'group flex items-center gap-3 rounded-xl border border-line bg-ink-deep/80 px-4 py-3 backdrop-blur-sm',
+    cls,
+  ]}
+>
+  <code class="flex-1 overflow-x-auto whitespace-nowrap font-mono text-[0.8rem] leading-relaxed text-cream sm:text-sm">
+    {prompt && <span class="select-none text-terracotta-light">$&nbsp;</span>}{command}
+  </code>
+  <button
+    type="button"
+    class="copy-btn relative grid size-9 shrink-0 cursor-pointer place-items-center rounded-lg border border-line text-tan transition-colors duration-200 hover:border-terracotta/60 hover:text-cream focus-visible:text-cream"
+    data-copy={command}
+    aria-label={label ? `Copy ${label}` : 'Copy command to clipboard'}
+  >
+    <span class="icon-copy">
+      <Icon name="copy" size={16} />
+    </span>
+    <span class="icon-check absolute text-term-green">
+      <Icon name="check" size={16} />
+    </span>
+  </button>
+</div>
+
+<style>
+  .copy-btn .icon-check {
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+  .copy-btn .icon-copy {
+    opacity: 1;
+    transition: opacity 0.18s ease;
+  }
+  .copy-btn.copied .icon-check {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .copy-btn.copied .icon-copy {
+    opacity: 0;
+  }
+</style>
+
+<script>
+  document.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement;
+    const btn = target.closest<HTMLButtonElement>('.copy-btn');
+    if (!btn) return;
+    const text = btn.getAttribute('data-copy') ?? '';
+    const done = () => {
+      btn.classList.add('copied');
+      const live = document.getElementById('copy-live');
+      if (live) live.textContent = 'Copied to clipboard';
+      window.setTimeout(() => btn.classList.remove('copied'), 1600);
+    };
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => {});
+    }
+  });
+</script>

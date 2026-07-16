@@ -1,0 +1,27 @@
+---
+export interface Props {
+  title?: string;
+  class?: string;
+}
+const { title = 'ytmt — zsh', class: cls = '' } = Astro.props;
+---
+
+<div
+  class:list={[
+    'overflow-hidden rounded-xl border border-line-strong bg-ink-deep shadow-2xl shadow-black/50',
+    cls,
+  ]}
+>
+  <div class="flex items-center gap-2 border-b border-line bg-surface/60 px-4 py-3">
+    <span class="flex gap-1.5" aria-hidden="true">
+      <span class="size-3 rounded-full bg-[#ec6a5e]"></span>
+      <span class="size-3 rounded-full bg-[#f4bf4f]"></span>
+      <span class="size-3 rounded-full bg-[#61c554]"></span>
+    </span>
+    <span class="flex-1 truncate text-center text-xs font-medium text-tan">{title}</span>
+    <span class="w-[52px]" aria-hidden="true"></span>
+  </div>
+  <div class="overflow-x-auto p-4 font-mono text-[0.72rem] leading-relaxed sm:p-5 sm:text-[0.8rem]">
+    <slot />
+  </div>
+</div>

@@ -1,0 +1,76 @@
+---
+import '../styles/global.css';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  canonical?: string;
+  jsonLd?: object | object[];
+}
+
+const DEFAULT_TITLE = 'ytmt — Download video & audio, the simple way';
+const DEFAULT_DESC =
+  'A beginner-friendly macOS terminal tool for downloading video and audio from YouTube and other platforms. Wraps yt-dlp in a simple step-by-step wizard — no commands to memorize.';
+
+const {
+  title = DEFAULT_TITLE,
+  description = DEFAULT_DESC,
+  image = '/og-card.png',
+  canonical,
+  jsonLd,
+} = Astro.props;
+
+const site = Astro.site ?? new URL('https://yt-dlp-media-tools.com');
+const canonicalURL = canonical ?? new URL(Astro.url.pathname, site).href;
+const imageURL = new URL(image, site).href;
+const jsonLdArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <meta name="theme-color" content="#201d16" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="generator" content={Astro.generator} />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="yt-dlp-media-tools" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={imageURL} />
+    <meta property="og:image:width" content="2400" />
+    <meta property="og:image:height" content="1260" />
+    <meta property="og:image:alt" content="ytmt — yt-dlp media tools: download video & audio, the simple way" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageURL} />
+
+    {jsonLdArray.map((data) => (
+      <script type="application/ld+json" set:html={JSON.stringify(data)} />
+    ))}
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="sr-only z-100 rounded-lg bg-terracotta px-4 py-2 font-medium text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+    >
+      Skip to content
+    </a>
+    <slot />
+    <div id="copy-live" class="sr-only" role="status" aria-live="polite"></div>
+  </body>
+</html>

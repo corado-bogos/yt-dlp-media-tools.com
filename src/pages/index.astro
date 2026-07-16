@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import TrustBar from '../components/TrustBar.astro';
+import Features from '../components/Features.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import Formats from '../components/Formats.astro';
+import Install from '../components/Install.astro';
+import Options from '../components/Options.astro';
+import FAQ from '../components/FAQ.astro';
+import LegalBand from '../components/LegalBand.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'yt-dlp-media-tools (ytmt)',
+  applicationCategory: 'MultimediaApplication',
+  operatingSystem: 'macOS',
+  softwareVersion: '1.3.0',
+  description: site.intro,
+  url: site.url,
+  downloadUrl: site.repo,
+  softwareHelp: `${site.url}/docs`,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  author: { '@type': 'Person', name: 'corado-bogos' },
+};
+---
+
+<Base jsonLd={jsonLd}>
+  <Navbar />
+  <main id="main">
+    <Hero />
+    <TrustBar />
+    <Features />
+    <HowItWorks />
+    <Formats />
+    <Install />
+    <Options />
+    <FAQ />
+    <LegalBand />
+  </main>
+  <Footer />
+</Base>

@@ -1,0 +1,52 @@
+---
+import Icon from './Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+import { formats } from '../data/site';
+---
+
+<section id="formats" class="scroll-mt-24 py-20 sm:py-28">
+  <div class="container-page">
+    <SectionHeading
+      eyebrow="Formats"
+      title="Five formats, video and audio"
+      sub="Pick a format at step 3. Thumbnails and metadata are embedded automatically where the format supports it."
+    />
+
+    <div class="mt-12 overflow-hidden rounded-2xl border border-line">
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[34rem] border-collapse text-left">
+          <thead>
+            <tr class="border-b border-line bg-surface/50 text-xs uppercase tracking-wider text-tan">
+              <th class="px-5 py-4 font-semibold">#</th>
+              <th class="px-5 py-4 font-semibold">Format</th>
+              <th class="px-5 py-4 font-semibold">Type</th>
+              <th class="px-5 py-4 font-semibold">Thumbnail</th>
+              <th class="px-5 py-4 font-semibold">Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            {formats.map((f) => (
+              <tr class="border-b border-line last:border-0 transition-colors duration-150 hover:bg-surface/30">
+                <td class="px-5 py-4 font-mono text-sm text-tan">{f.n}</td>
+                <td class="px-5 py-4">
+                  <span class="inline-flex items-center gap-2 font-mono text-sm font-semibold text-cream">
+                    <Icon name={f.type === 'Video' ? 'video' : 'music'} size={16} class="text-terracotta-light" />
+                    {f.format}
+                  </span>
+                </td>
+                <td class="px-5 py-4 text-sm text-tan">{f.type}</td>
+                <td class="px-5 py-4 text-sm text-tan">{f.thumbnail}</td>
+                <td class="px-5 py-4 text-sm text-cream/80">{f.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="mt-4 flex items-start gap-2 text-sm text-tan">
+      <Icon name="info" size={16} class="mt-0.5 shrink-0 text-terracotta-light" />
+      FLAC is lossless but cannot improve quality beyond the original compressed source.
+    </p>
+  </div>
+</section>

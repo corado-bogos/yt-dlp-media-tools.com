@@ -1,0 +1,51 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+---
+
+<section aria-label="Legal & responsible use" class="pb-20 sm:pb-28">
+  <div class="container-page">
+    <div
+      class="grain relative isolate overflow-hidden rounded-3xl border border-line-strong bg-ink-deep p-8 sm:p-12"
+    >
+      <div class="warm-glow absolute inset-0 -z-10 opacity-60" aria-hidden="true"></div>
+      <div class="max-w-3xl">
+        <div class="flex items-center gap-3">
+          <span class="grid size-10 place-items-center rounded-xl border border-line bg-surface/60 text-terracotta-light">
+            <Icon name="shield" size={20} />
+          </span>
+          <h2 class="font-serif text-2xl font-semibold text-cream">Legal &amp; responsible use</h2>
+        </div>
+
+        <p class="mt-5 leading-relaxed text-cream/85">
+          <span class="font-semibold text-cream">yt-dlp-media-tools</span> is a personal, educational wrapper around
+          <a href={site.ytdlp} target="_blank" rel="noopener noreferrer" class="underline decoration-line underline-offset-4 transition-colors hover:decoration-terracotta">yt-dlp</a>
+          — legal software. <span class="text-cream">You are responsible</span> for what you download and for complying with
+          copyright law and the terms of service of the source platform.
+        </p>
+        <p class="mt-4 leading-relaxed text-tan">
+          It does not support or encourage downloading copyrighted content without permission, use against platform terms
+          of service, redistribution of pirated media, or automated abuse of third-party services. Not affiliated with
+          YouTube, Google, or any supported platform.
+        </p>
+
+        <div class="mt-6 flex flex-wrap gap-4 text-sm">
+          <a
+            href={`${site.repo}/blob/main/LICENSE.md`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 font-medium text-cream transition-colors hover:text-terracotta-light"
+          >
+            License <Icon name="arrow-up-right" size={14} />
+          </a>
+          <a
+            href="/docs/security"
+            class="inline-flex items-center gap-1.5 font-medium text-cream transition-colors hover:text-terracotta-light"
+          >
+            Security policy <Icon name="arrow-right" size={14} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
